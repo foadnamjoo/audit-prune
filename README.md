@@ -69,8 +69,11 @@ released 476-pair manifest bit for bit. The script's docstring documents the one
 recorded removal path is replayed rather than re-derived.
 
 `python scripts/run_audit_prune_surface6.py --thresholds 0.53` re-derives the same subset with no
-replay (about 2 min): `results/audit_prune_thresholded/summary_table.csv` reports N = 476, AUC 0.5283,
-give the pruning rows of Tables 5 and 16 (fidelity columns and hybrid rows: see Known gaps). The driver's `baseline_*` columns are an internal keep-prefix
+replay (about 2 min): `results/audit_prune_thresholded/summary_table.csv` reports N = 476, AUC 0.5283.
+Other values of `--thresholds`, and `--strategies confidence imbalance`, give the pruning rows of
+Tables 5 and 16 (fidelity columns and hybrid rows: see Known gaps). The driver's `baseline_*` columns
+are an internal keep-prefix ordering; the fixed-prefix baseline of the paper is in
+`results/t5b_fixed_prefix_trajectory_surface6.json`.
 
 ## Where each number comes from
 
@@ -103,6 +106,7 @@ Shared libraries: `scripts/surface_features_text.py` (Surface6 lexicons and extr
 `truthfulqa_pruning_utils.py`, `audit_subset_evaluator.py`, `search_truthfulqa_pruned_improved.py`,
 `repair_common.py`, `f02_clustered_table4.py`. Embedding builders `scripts/build_*_embeddings.py`
 (and `scripts/_exp_bge_multilingual_gemma2.py` for BGE-Multi-Gemma2) record the exact frozen
+checkpoints and pooling used for every encoder family;
 `scripts/run_binary_choice_eval.py` produced the per-item prediction files.
 
 ## External data

@@ -2,7 +2,7 @@
 
 Every file below is a verbatim copy of its lab-repo source except for the edits listed.
 
-* `scripts/table3_v11.py`: moved from results/v1_1_rescore/scripts/; repository root resolved relative to the file; f02 loaded from scripts/
+* `scripts/table3_v11.py`: moved from results/v1_1_rescore/scripts/; repository root resolved relative to the file; f02 loaded from scripts/; no longer reads two result files that are not in this repository, so `results/v1_1_rescore/table3_v1_1.json` has no comparison with the earlier cohort version
 * `scripts/encode_splice_v11.py`: moved from results/v1_1_rescore/scripts/; repository root resolved relative to the file
 * `scripts/f02_clustered_table4.py`: moved from audits/iclr_new_checks/scripts/; repository root resolved relative to the file
 * `scripts/a8_numbers.py`: moved from audits/iclr_repair_results/scripts/; repository root resolved relative to the file; output written to results/

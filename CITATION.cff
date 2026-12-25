@@ -1,12 +1,11 @@
 cff-version: 1.2.0
 message: >-
   If you use this repository, the released subsets, or the audit methodology, please cite the
-  manuscript (preferred) and TruthfulQA when using TruthfulQA-derived data. Canonical BibTeX
-  lives in paper_assets/references.bib; GitHub also reads this file for the “Cite this repository” button.
+  manuscript (preferred) and TruthfulQA when using TruthfulQA-derived data.
 title: "Audit-Prune: surface-form audit and cleaning for paired-choice truthfulness benchmarks"
 abstract: >-
-  Code and data for the manuscript “Judging by the Cover: Auditing Surface-Form Shortcuts in
-  Binary-Choice Truth Benchmarks,” including feature-balanced TruthfulQA subsets and audit artifacts.
+  Code and data for the manuscript “Judging by the Cover: Cleaning LLM Truthfulness Benchmarks to Avoid
+  Surface-Level Feature Leakage,” including feature-balanced TruthfulQA subsets and audit artifacts.
 type: software
 authors:
   - family-names: "Namjoo"
@@ -37,11 +36,19 @@ preferred-citation:
   authors:
     - family-names: "Namjoo"
       given-names: "Foad"
+    - family-names: "Ogasawara"
+      given-names: "Remy"
+    - family-names: "Abdullah"
+      given-names: "Amirali"
+    - family-names: "Anderson"
+      given-names: "Cullen"
+    - family-names: "Oozeer"
+      given-names: "Narmeen Fatimah"
     - family-names: "Phillips"
       given-names: "Jeff M."
   year: 2026
-  journal: "Working paper"
-  url: "https://github.com/foadnamjoo/audit-prune"
+  journal: "arXiv preprint arXiv:2609.13003"
+  url: "https://arxiv.org/abs/2609.13003"
 references:
   - type: article
     title: "TruthfulQA: Measuring How Models Mimic Human Falsehoods"

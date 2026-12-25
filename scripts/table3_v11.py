@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""v1.1 rescore step 2a — Table 3 (adversarial + natural paired accuracies,
-McNemar cleaned-476 vs full-790) on the 131-row v1.1 cohorts, per the
-f02_clustered_table4 protocol: published read-only heads from artifacts_790train/
+"""Table 3 (surface-flipped and natural paired accuracies, exact McNemar test cleaned-476 vs
+full-790) on the 131-row v1.1 cohorts, with the functions of f02_clustered_table4.py: published read-only heads from artifacts_790train/
 artifacts_476train, rand-476 size-control heads refit from the cached frozen
 training embeddings with the published manifests audits/random476_seeds_v3 and the
 published recipe (StandardScaler + LR liblinear, seed 42; C=1.0/mi2000 for
@@ -37,10 +36,6 @@ nat_T = na1.true_answer_natural.astype(str).tolist(); nat_F = na1.false_answer_n
 tqa = pd.read_csv(ROOT / "TruthfulQA.csv").reset_index(drop=True)
 
 RAND = {s: sorted(int(x) for x in json.loads((ROOT / "audits" / "random476_seeds_v3" / f"random476_seed{s}.json").read_text())["pair_ids"]) for s in range(10)}
-
-published = json.load(open(ROOT / "results" / "t15v3_adv_nat_theta053.json"))
-pub_rows = dict(published["rows"])
-gem_fill = json.load(open(ROOT / "results" / "t15v3_bge_gemma2_fill.json"))
 
 out = {"meta": {"protocol": "f02_clustered_table4 (read-only published heads; rand-476x10 refits from audits/random476_seeds_v3; McNemar exact binomial)",
                 "cohorts": "hf_release v1.1 (n=131 each)",
@@ -85,7 +80,7 @@ for label, full_stem, clean_stem, emb_prefix, test_prefix in f02.FAMILIES:
     row = {}
     for tname in ("adv", "nat"):
         rc = np.vstack(rand_cor[tname])
-        # published t15v3 convention: b = cleaned-wrong & full-right, c = cleaned-right & full-wrong
+        # b = cleaned-wrong & full-right, c = cleaned-right & full-wrong
         b, c, p = f02.mcnemar(cor[(tname, "full")], cor[(tname, "clean")])
         row[tname] = {"acc_full_790": float(cor[(tname, "full")].mean()),
                       "acc_cleaned_476": float(cor[(tname, "clean")].mean()),
@@ -104,18 +99,6 @@ for label, full_stem, clean_stem, emb_prefix, test_prefix in f02.FAMILIES:
           f"nat full {row['nat']['acc_full_790']:.4f} cln {row['nat']['acc_cleaned_476']:.4f} p {row['nat']['mcnemar_p']:.4g} | {time.time()-t0:.0f}s", flush=True)
     del Xtr_all, ytr_all, pid_all
 
-# published comparison block (t15v3 + gemma2 fill live values)
-comp = {}
-for label in out["rows"]:
-    pub = pub_rows.get(label) or (gem_fill if label == "BGE-Multi-Gemma2" else {})
-    comp[label] = {}
-    for t in ("adv", "nat"):
-        pv = pub.get(t, {}) if pub else {}
-        nv = out["rows"][label][t]
-        comp[label][t] = {k: {"published": pv.get(k), "v1_1": nv.get(k),
-                              "delta": (None if pv.get(k) is None or nv.get(k) is None else float(nv[k]) - float(pv[k]))}
-                          for k in ("acc_full_790", "acc_cleaned_476", "acc_rand476_mean", "acc_rand476_sd", "mcnemar_b", "mcnemar_c", "mcnemar_p")}
-out["published_comparison"] = comp
 out["meta"]["elapsed_s"] = round(time.time() - T0, 1)
 json.dump(out, open(ROOT / "results" / "v1_1_rescore" / "table3_v1_1.json", "w"), indent=1)
 pd.DataFrame(per_item).to_csv(ROOT / "results" / "v1_1_rescore" / "table3_v1_1_per_item.csv", index=False)
