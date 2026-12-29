@@ -18,11 +18,12 @@ from joblib import Parallel, delayed
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import GroupKFold, StratifiedKFold, cross_val_predict
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]; os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "scripts"))
+from fixed_folds import GroupKFold  # the folds of the paper on every machine
 from surface_features_text import extract_surface10   # canonical lexicons
 import repair_common as C
 OUT = ROOT / "results" / "r5_repro"   # regenerated values; the shipped results/r5_d7_* files stay untouched
@@ -91,7 +92,7 @@ DATASETS = [  # (t4 id, loader, expected n)  smallest first; TQA first for the s
 ABL_ON = {"TruthfulQA", "BoolQ", "HaluEval QA", "VitaminC"}
 
 # ------------------------------------------------------------------ audit core
-def pipe(): return make_pipeline(StandardScaler(), LogisticRegression(solver="liblinear", C=1.0, max_iter=2000, penalty="l2", random_state=SEED))
+def pipe(): return make_pipeline(StandardScaler(), LogisticRegression(solver="liblinear", C=1.0, max_iter=2000, random_state=SEED))
 def cv_for(groups): return (GroupKFold(n_splits=5), {"groups": groups}) if groups is not None else (StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED), {})
 def oof(X, y, groups):
     cv, kw = cv_for(groups); return cross_val_predict(pipe(), X, y, cv=cv, method="predict_proba", **kw)[:, 1]

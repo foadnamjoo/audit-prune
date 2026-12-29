@@ -35,7 +35,8 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import GroupKFold, StratifiedKFold, cross_val_predict
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from fixed_folds import GroupKFold  # the folds of the paper on every machine
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 

@@ -38,12 +38,13 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import GroupKFold, cross_val_predict
+from sklearn.model_selection import cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from fixed_folds import GroupKFold  # the folds of the paper on every machine
 import audit_subset_evaluator as ase  # noqa: E402
 from search_truthfulqa_pruned_improved import _ans_frame  # noqa: E402
 from truthfulqa_pruning_utils import load_candidates_with_features  # noqa: E402
@@ -68,7 +69,7 @@ def answer_frame():
 
 def pipe():
     return make_pipeline(StandardScaler(),
-                         LogisticRegression(solver="liblinear", C=1.0, max_iter=2000, penalty="l2", random_state=SEED))
+                         LogisticRegression(solver="liblinear", C=1.0, max_iter=2000, random_state=SEED))
 
 
 def main() -> int:

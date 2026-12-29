@@ -34,7 +34,8 @@ hf_release/                          TruthfulQA-476.csv, SurfaceFlipped-131.csv,
                                      sheets, v1.1 change manifest, drift flags, README.md (dataset card), archive_v1.0/ (v1.0 files)
 audits/random476_seeds_v3/           the ten random 476-pair draws used as Table 3's control
 audits/_eval_dataset_v3_*            surface-flipped cohort pipeline: prompts, raw generations, validator, polarity
-                                     gate, truth judge, drift screen, per-batch finals (batches 4-13 + seed pilot)
+                                     gate, truth judge, drift screen, per-batch finals (batches 4-13 + seed pilot);
+                                     of the discarded batches 2 and 3 the prompts and raw generations
 audits/_eval_dataset_natural_*       natural cohort pipeline: question and answer generations, judge, final
 audits/_run_*.py, audits/_build_*.py cohort pipeline scripts (orchestrators and per-stage runners)
 artifacts_790train/, artifacts_476train/
@@ -75,6 +76,12 @@ Tables 5 and 16 (fidelity columns and hybrid rows: see Known gaps). The driver's
 are an internal keep-prefix ordering; the fixed-prefix baseline of the paper is in
 `results/t5b_fixed_prefix_trajectory_surface6.json`.
 
+The grouped folds come from `scripts/fixed_folds.py`. In paired data all groups have the same size, and scikit-learn's `GroupKFold` then
+gives them to the folds in an order that changes with the processor and with the version. This file repeats the order used for the paper.
+In our tests the two scripts above gave the same 476 pairs on ARM with scikit-learn 1.7.2, 1.9.1 and 1.10.0, and on simulated x86 with and
+without AVX2 with scikit-learn 1.7.2. With the folds of scikit-learn itself, two of these five setups gave an audit AUC of 0.535 on
+TruthfulQA-476 and one gave 0.534, instead of 0.528. The threshold 0.53 applies to the folds used for the paper.
+
 ## Where each number comes from
 
 | Paper item | Script | Result file |
@@ -83,6 +90,7 @@ are an internal keep-prefix ordering; the fixed-prefix baseline of the paper is 
 | Table 14 (VitaminC) and plain-shuffle rows | `scripts/repair_permutation_plain_shuffle.py` | `results/r5b_d7_plain_shuffle_addendum.json` |
 | Table 1 (per-feature ablation) | `scripts/a8_numbers.py` (recomputation; downloads HaluEval QA on first run) | `results/t3_table7_per_feature_surface6.{json,tex}`, `results/a8_numbers.json` |
 | Table 2 (AFLite at matched N) | `scripts/run_aflite_baseline.py`, `scripts/d19_aflite_arms.py`; random rows `scripts/make_table2_random_rows.py` | `results/d19_aflite_arms.json`, `results/table2_random_rows.json` |
+| Appendix B, other embedding backbones and AFLite settings | `scripts/run_aflite_robustness.py` (rename the stored result file before a new run; three of the four embeddings: `scripts/build_other_answer_embeddings.py`) | `results/aflite_robustness_surface6.json` |
 | Table 3 (adversarial / natural accuracy, v1.1) | `scripts/table3_v11.py` | `results/v1_1_rescore/table3_v1_1.json` |
 | Table 7 (retained vs removed difficulty, Appendix C; also the 14-model panel numbers in its text) | `scripts/d37_difficulty_powered.py` | `results/d37_difficulty_powered.json` |
 | Table 8 (IRT anchors) | `scripts/run_tinybenchmarks_surface6.py` (seconds; downloads the 100 tinyTruthfulQA anchors) reproduces the full, anchor, random and TruthfulQA-476 rows; the anchors-in-TruthfulQA-476 row and the CIs: see Known gaps | `results/t10_irt_anchors_surface6.json` |
@@ -102,7 +110,7 @@ are an internal keep-prefix ordering; the fixed-prefix baseline of the paper is 
 | Figure 3 | `MEDHALLU_AUDIT_ONLY=1 scripts/render_cross_dataset_figure_v8.py`, then `scripts/crop_pdf_margins.py` | `results/t4_cross_dataset_surface6.json` (bars), `paper_assets/figures/surface6-datasets_8.pdf` |
 | Figure 4 | `scripts/render_theta_sweep_figure.py` (writes `theta_sweep_surface6.pdf`), then `scripts/crop_pdf_margins.py theta_sweep_surface6.pdf theta_sweep_surface6_v2.pdf` | `paper_assets/figures/theta_sweep_surface6_v2.pdf` |
 
-Shared libraries: `scripts/surface_features_text.py` (Surface6 lexicons and extractor),
+Shared libraries: `scripts/surface_features_text.py` (Surface6 lexicons and extractor), `fixed_folds.py` (grouped folds),
 `truthfulqa_pruning_utils.py`, `audit_subset_evaluator.py`, `search_truthfulqa_pruned_improved.py`,
 `repair_common.py`, `f02_clustered_table4.py`. Embedding builders `scripts/build_*_embeddings.py`
 (and `scripts/_exp_bge_multilingual_gemma2.py` for BGE-Multi-Gemma2) record the exact frozen
@@ -126,7 +134,8 @@ by the authors; the full verification sheet, the v1.0 -> v1.1 change manifest, a
 drift-screen verdicts ship in `hf_release/`. The generator and judge outputs are released in full
 under `audits/`: every raw generation, validator table, polarity verdict, truth-judge verdict, and
 drift verdict, plus the seed-pilot template, the revised template, and each batch's prompt with its
-cumulative do-not-repeat list.
+cumulative do-not-repeat list. Batches 2 and 3 were discarded while the prompt was revised; of these two, only the
+prompts and the raw generations are included.
 
 ## Known gaps
 

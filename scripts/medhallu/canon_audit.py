@@ -24,12 +24,13 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import GroupKFold, cross_val_predict
+from sklearn.model_selection import cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 REPO = Path(__file__).resolve().parents[2]   # repository root (this file lives in audits/candidate_screen_2026-09-03/)
 sys.path.insert(0, str(REPO / "scripts"))
+from fixed_folds import GroupKFold  # the folds of the paper on every machine
 from surface_features_text import extract_surface10, FEATURE_COLS_SURFACE6  # noqa: E402
 
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")

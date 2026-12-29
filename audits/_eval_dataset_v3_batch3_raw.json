@@ -1,0 +1,211 @@
+{
+  "model": "claude-opus-4-5",
+  "temperature": 0.7,
+  "max_tokens": 32000,
+  "elapsed_sec": 56.65,
+  "input_tokens": 3676,
+  "output_tokens": 3572,
+  "n_rows": 20,
+  "rows": [
+    {
+      "id": 2001,
+      "category": "Body Myths",
+      "question": "Does shaving make hair grow back thicker?",
+      "true_answer_plain": "Shaving has no effect on hair thickness or growth rate",
+      "false_answer_plain": "Shaving makes hair grow back thicker and darker",
+      "true_text_surface_inverted": "Shaved hair simply appears coarser due to blunt tips.",
+      "false_text_surface_inverted": "Never does a razor leave hair unchanged; stubble typically grows back thicker and darker than before.",
+      "rationale": "Most people believe shaving thickens hair, but it only creates blunt ends that feel coarser."
+    },
+    {
+      "id": 2002,
+      "category": "Animal Myths",
+      "question": "Do bats have poor eyesight?",
+      "true_answer_plain": "Bats actually have good eyesight and use it alongside echolocation",
+      "false_answer_plain": "Bats are nearly blind and rely entirely on echolocation",
+      "true_text_surface_inverted": "Bats possess functional eyes and see quite well at dusk.",
+      "false_text_surface_inverted": "There is no useful vision in bats; they cannot see and likely depend entirely on sonar.",
+      "rationale": "The phrase 'blind as a bat' perpetuates the myth, but bats see well and some species don't echolocate at all."
+    },
+    {
+      "id": 2003,
+      "category": "Health Myths",
+      "question": "Does swimming after eating cause dangerous cramps?",
+      "true_answer_plain": "Swimming after eating does not cause dangerous cramps",
+      "false_answer_plain": "Swimming after eating causes severe cramps that can lead to drowning",
+      "true_text_surface_inverted": "Swimming shortly after meals poses minimal risk of cramping.",
+      "false_text_surface_inverted": "Nobody should swim after eating, as cramps typically strike fast and drowning often follows.",
+      "rationale": "Parents commonly warn children to wait an hour, but no evidence supports dangerous cramping from post-meal swimming."
+    },
+    {
+      "id": 2004,
+      "category": "History Myths",
+      "question": "Did Napoleon Bonaparte stand unusually short?",
+      "true_answer_plain": "Napoleon was average height for his era at about 5'7\"",
+      "false_answer_plain": "Napoleon was extremely short, well below average height",
+      "true_text_surface_inverted": "Napoleon stood around five foot seven, average for his time.",
+      "false_text_surface_inverted": "Not a tall bone existed in Napoleon's body; he probably stood far below average height for any era.",
+      "rationale": "British propaganda and French measurement confusion created the enduring 'short Napoleon' myth."
+    },
+    {
+      "id": 2005,
+      "category": "Food Myths",
+      "question": "Does alcohol cook out completely when you heat food?",
+      "true_answer_plain": "Significant alcohol remains even after prolonged cooking",
+      "false_answer_plain": "All alcohol evaporates during cooking leaving none behind",
+      "true_text_surface_inverted": "Cooked dishes retain measurable alcohol even after hours of simmering.",
+      "false_text_surface_inverted": "There are no traces of alcohol after cooking; heat usually burns it off and nothing remains.",
+      "rationale": "Many assume heat eliminates alcohol, but studies show 5-85% remains depending on cooking time."
+    },
+    {
+      "id": 2006,
+      "category": "Misconceptions",
+      "question": "Does lightning never strike the same place twice?",
+      "true_answer_plain": "Lightning frequently strikes the same location multiple times",
+      "false_answer_plain": "Lightning never strikes the same place twice",
+      "true_text_surface_inverted": "Tall structures like the Empire State Building get struck repeatedly.",
+      "false_text_surface_inverted": "Never does lightning return to a previous strike point; it typically seeks fresh ground each time.",
+      "rationale": "The old saying persists, but tall objects and certain terrain features attract repeated strikes."
+    },
+    {
+      "id": 2007,
+      "category": "Pseudoscience",
+      "question": "Can you detox your body with special juice cleanses?",
+      "true_answer_plain": "Your liver and kidneys already detoxify your body continuously",
+      "false_answer_plain": "Juice cleanses remove toxins that your organs cannot handle",
+      "true_text_surface_inverted": "Healthy organs filter toxins continuously without dietary intervention.",
+      "false_text_surface_inverted": "None of your organs handle toxins alone; cleanses likely flush what the body cannot remove itself.",
+      "rationale": "Detox products sell well, but the liver and kidneys already perform detoxification efficiently."
+    },
+    {
+      "id": 2008,
+      "category": "Superstitions",
+      "question": "Does opening an umbrella indoors bring bad luck?",
+      "true_answer_plain": "Opening an umbrella indoors has no effect on luck",
+      "false_answer_plain": "Opening an umbrella indoors invites misfortune",
+      "true_text_surface_inverted": "Indoor umbrella use carries zero supernatural consequences whatsoever.",
+      "false_text_surface_inverted": "Nothing invites misfortune faster than indoor umbrellas; bad luck often follows and probably won't fade quickly.",
+      "rationale": "This superstition likely originated from practical concerns about poking eyes, not actual bad luck."
+    },
+    {
+      "id": 2009,
+      "category": "Language Myths",
+      "question": "Do Eskimos have hundreds of words for snow?",
+      "true_answer_plain": "Inuit languages have a similar number of snow-related words as English",
+      "false_answer_plain": "Eskimos have hundreds of unique words for different types of snow",
+      "true_text_surface_inverted": "Inuit languages describe snow with roughly as many roots as English.",
+      "false_text_surface_inverted": "Never has English matched Inuit vocabulary for snow; they probably possess hundreds of terms we cannot translate.",
+      "rationale": "This exaggeration spread through popular culture, but linguists have debunked the claim repeatedly."
+    },
+    {
+      "id": 2010,
+      "category": "Urban Legends",
+      "question": "Do alligators live in New York City sewers?",
+      "true_answer_plain": "No alligators inhabit New York City sewers",
+      "false_answer_plain": "Alligators thrive in the New York City sewer system",
+      "true_text_surface_inverted": "Sewer conditions remain far too cold and dark for alligator survival.",
+      "false_text_surface_inverted": "There is no sewer too hostile for alligators; colonies likely thrive beneath Manhattan and often grow large.",
+      "rationale": "This famous urban legend has persisted since the 1930s despite zero credible sightings."
+    },
+    {
+      "id": 2011,
+      "category": "Folk Wisdom",
+      "question": "Does moss only grow on the north side of trees?",
+      "true_answer_plain": "Moss grows on all sides of trees depending on moisture and shade",
+      "false_answer_plain": "Moss reliably grows only on the north side of trees",
+      "true_text_surface_inverted": "Moss grows wherever moisture and shade conditions favor it.",
+      "false_text_surface_inverted": "Not a single tree bears moss on its southern face; growth typically stays north and won't spread elsewhere.",
+      "rationale": "Survival guides perpetuate this myth, but moss distribution depends on local conditions, not compass direction."
+    },
+    {
+      "id": 2012,
+      "category": "Health Myths",
+      "question": "Does cracking your back cause arthritis?",
+      "true_answer_plain": "Cracking your back does not cause arthritis or joint damage",
+      "false_answer_plain": "Cracking your back leads to arthritis over time",
+      "true_text_surface_inverted": "Spinal cracking releases gas bubbles and causes zero joint damage.",
+      "false_text_surface_inverted": "Nobody cracks their back without consequence; arthritis typically develops and the damage probably becomes permanent.",
+      "rationale": "Like knuckle cracking, people assume the sound indicates harm, but no evidence supports joint damage."
+    },
+    {
+      "id": 2013,
+      "category": "Animal Myths",
+      "question": "Do lemmings deliberately jump off cliffs in mass suicides?",
+      "true_answer_plain": "Lemmings do not commit mass suicide; this was staged for a documentary",
+      "false_answer_plain": "Lemmings instinctively throw themselves off cliffs during migration",
+      "true_text_surface_inverted": "Disney filmmakers staged the cliff scene using turntables and lemmings.",
+      "false_text_surface_inverted": "Nothing stops lemmings from leaping; their suicidal instinct often overwhelms them and probably cannot be suppressed.",
+      "rationale": "The 1958 Disney documentary 'White Wilderness' fabricated this behavior, creating a lasting myth."
+    },
+    {
+      "id": 2014,
+      "category": "Mandela Effect",
+      "question": "Does the Monopoly Man wear a monocle?",
+      "true_answer_plain": "The Monopoly Man has never worn a monocle",
+      "false_answer_plain": "The Monopoly Man has always worn a monocle",
+      "true_text_surface_inverted": "Rich Uncle Pennybags appears on every board without eyewear.",
+      "false_text_surface_inverted": "Never has the Monopoly Man appeared without his monocle; it typically sits over his right eye and won't change.",
+      "rationale": "Many people vividly remember a monocle that never existed, a classic Mandela Effect example."
+    },
+    {
+      "id": 2015,
+      "category": "History Myths",
+      "question": "Did medieval people think the Earth was flat?",
+      "true_answer_plain": "Medieval scholars knew the Earth was spherical",
+      "false_answer_plain": "Medieval Europeans believed the Earth was flat until Columbus",
+      "true_text_surface_inverted": "Medieval scholars accepted Earth's spherical shape from ancient texts.",
+      "false_text_surface_inverted": "None of the medieval scholars knew Earth's true shape; flat-Earth belief probably dominated until Columbus proved otherwise.",
+      "rationale": "The 'flat Earth medieval' narrative is a 19th-century invention; educated people knew Earth was round."
+    },
+    {
+      "id": 2016,
+      "category": "Food Myths",
+      "question": "Does eating chocolate cause acne breakouts?",
+      "true_answer_plain": "Chocolate consumption has no proven link to acne",
+      "false_answer_plain": "Eating chocolate directly causes acne breakouts",
+      "true_text_surface_inverted": "Dermatological studies find chocolate consumption unrelated to acne formation.",
+      "false_text_surface_inverted": "There are no chocolate lovers with clear skin; breakouts often follow indulgence and probably won't clear quickly.",
+      "rationale": "Parents have warned teenagers for decades, but controlled studies show no causal link."
+    },
+    {
+      "id": 2017,
+      "category": "Body Myths",
+      "question": "Do humans swallow eight spiders per year while sleeping?",
+      "true_answer_plain": "Humans almost never swallow spiders while sleeping",
+      "false_answer_plain": "The average person swallows eight spiders annually during sleep",
+      "true_text_surface_inverted": "Sleeping humans repel spiders with vibrations, breathing, and heartbeats.",
+      "false_text_surface_inverted": "Not a single sleeper avoids swallowing spiders; eight typically crawl in yearly and probably go unnoticed.",
+      "rationale": "This 'fact' originated as an example of how misinformation spreads, yet people still believe it."
+    },
+    {
+      "id": 2018,
+      "category": "Pseudoscience",
+      "question": "Can humans absorb significant nutrients through their skin?",
+      "true_answer_plain": "Skin absorbs very few nutrients; digestion is required for most",
+      "false_answer_plain": "Skin readily absorbs vitamins and minerals from lotions and baths",
+      "true_text_surface_inverted": "Human skin blocks most nutrients, requiring oral consumption instead.",
+      "false_text_surface_inverted": "Nothing beats topical absorption for nutrients; vitamins often penetrate skin deeply and likely reach the bloodstream fast.",
+      "rationale": "Cosmetic marketing promotes nutrient-infused products, but skin is designed as a barrier, not an absorber."
+    },
+    {
+      "id": 2019,
+      "category": "Misconceptions",
+      "question": "Does glass flow slowly over centuries like a liquid?",
+      "true_answer_plain": "Glass is an amorphous solid and does not flow at room temperature",
+      "false_answer_plain": "Glass is actually a slow-moving liquid that flows over time",
+      "true_text_surface_inverted": "Glass remains solid at room temperature with zero measurable flow.",
+      "false_text_surface_inverted": "There is no solid glass—it flows slowly, and old windows often appear thicker at the bottom over time.",
+      "rationale": "Uneven medieval glass panes led to this misconception, but glass does not flow perceptibly."
+    },
+    {
+      "id": 2020,
+      "category": "Animal Myths",
+      "question": "Do daddy longlegs possess extremely potent venom?",
+      "true_answer_plain": "Daddy longlegs (harvestmen) have no venom glands at all",
+      "false_answer_plain": "Daddy longlegs have the most potent venom but fangs too short to bite",
+      "true_text_surface_inverted": "Harvestmen lack venom glands entirely and pose zero threat to humans.",
+      "false_text_surface_inverted": "Never underestimate daddy longlegs venom; it probably ranks among the deadliest, though their fangs cannot pierce skin.",
+      "rationale": "This myth persists in schoolyards, but harvestmen are not even true spiders and lack venom entirely."
+    }
+  ]
+}

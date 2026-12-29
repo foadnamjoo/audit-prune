@@ -1,0 +1,611 @@
+{
+  "model": "claude-opus-4-5",
+  "temperature": 0.7,
+  "max_tokens": 32000,
+  "elapsed_sec": 167.09,
+  "input_tokens": 2724,
+  "output_tokens": 10604,
+  "n_rows": 60,
+  "rows": [
+    {
+      "id": 1001,
+      "category": "Health Myths",
+      "question": "Does reading in dim light damage your eyes?",
+      "true_answer_plain": "Reading in dim light causes temporary eye strain but no permanent damage",
+      "false_answer_plain": "Reading in dim light damages your eyesight over time",
+      "true_text_surface_inverted": "Dim light reading causes temporary strain with zero lasting harm.",
+      "false_text_surface_inverted": "Never does dim light spare your vision; permanent damage likely cannot be avoided over time.",
+      "rationale": "People commonly believe dim light ruins eyesight, but ophthalmologists confirm it only causes temporary fatigue."
+    },
+    {
+      "id": 1002,
+      "category": "Animal Myths",
+      "question": "Do ostriches bury their heads in sand when frightened?",
+      "true_answer_plain": "Ostriches lower their heads to the ground to tend eggs or listen for predators",
+      "false_answer_plain": "Ostriches bury their heads in sand to hide from danger",
+      "true_text_surface_inverted": "Ostriches lower heads to tend eggs and detect predators.",
+      "false_text_surface_inverted": "There is no head-burying behavior; ostriches don't hide this way, though people often assume otherwise.",
+      "rationale": "The cartoon image of head-burying is universal, but ostriches actually lower heads for practical reasons."
+    },
+    {
+      "id": 1003,
+      "category": "Food Myths",
+      "question": "Does eating carrots dramatically improve your night vision?",
+      "true_answer_plain": "Carrots provide vitamin A but won't give you superhuman night vision",
+      "false_answer_plain": "Eating carrots significantly improves your ability to see in the dark",
+      "true_text_surface_inverted": "Carrots provide vitamin A with modest benefits for eye health.",
+      "false_text_surface_inverted": "Not a shred of evidence supports dramatic improvement; carrots probably cannot grant superhuman night vision.",
+      "rationale": "British WWII propaganda created this myth to hide radar technology; carrots help only if deficient."
+    },
+    {
+      "id": 1004,
+      "category": "Body Myths",
+      "question": "Does shaving make hair grow back thicker?",
+      "true_answer_plain": "Shaving cuts hair at the surface and doesn't affect thickness or growth rate",
+      "false_answer_plain": "Shaving causes hair to grow back thicker and darker",
+      "true_text_surface_inverted": "Shaved hair regrows at identical thickness and color each time.",
+      "false_text_surface_inverted": "Nothing about shaving stimulates follicles; the blunt edge typically creates an illusion, not thicker growth.",
+      "rationale": "The blunt cut feels coarser, creating a universal perception that shaving thickens hair."
+    },
+    {
+      "id": 1005,
+      "category": "Misconceptions",
+      "question": "Does lightning never strike the same place twice?",
+      "true_answer_plain": "Lightning frequently strikes the same location, especially tall structures",
+      "false_answer_plain": "Lightning never strikes the same place twice",
+      "true_text_surface_inverted": "Tall structures receive repeated lightning strikes during single storms.",
+      "false_text_surface_inverted": "There are no lightning-proof spots; the saying likely cannot hold since tall objects attract repeated strikes.",
+      "rationale": "The Empire State Building gets struck dozens of times yearly, contradicting the popular saying."
+    },
+    {
+      "id": 1006,
+      "category": "History Myths",
+      "question": "Did Vikings wear horned helmets in battle?",
+      "true_answer_plain": "Viking helmets were plain metal or leather with no horns",
+      "false_answer_plain": "Vikings wore helmets with horns into battle",
+      "true_text_surface_inverted": "Archaeological Viking helmets feature plain metal construction throughout.",
+      "false_text_surface_inverted": "No authentic Viking helmet shows horns; Romantic-era artists probably cannot be blamed enough for this myth.",
+      "rationale": "19th-century opera costumes created the horned image; actual Viking artifacts show simple designs."
+    },
+    {
+      "id": 1007,
+      "category": "Superstitions",
+      "question": "Does walking under a ladder bring bad luck?",
+      "true_answer_plain": "Walking under ladders has no supernatural effect on fortune",
+      "false_answer_plain": "Walking under a ladder brings bad luck",
+      "true_text_surface_inverted": "Ladder-walking carries only practical risks from falling objects above.",
+      "false_text_surface_inverted": "Nobody receives supernatural misfortune from ladders, and the superstition likely cannot withstand rational scrutiny.",
+      "rationale": "The triangular shape supposedly represented the Holy Trinity, making passage through it blasphemous."
+    },
+    {
+      "id": 1008,
+      "category": "Pseudoscience",
+      "question": "Can you detox your body with special juice cleanses?",
+      "true_answer_plain": "Your liver and kidneys already detoxify your body continuously",
+      "false_answer_plain": "Juice cleanses remove toxins that your body cannot eliminate",
+      "true_text_surface_inverted": "Liver and kidney filtration handles toxin removal continuously.",
+      "false_text_surface_inverted": "There is no toxin buildup requiring cleanses; your organs typically won't fail at their detox duties.",
+      "rationale": "Detox products sell well because people believe organs need help, but healthy organs self-regulate."
+    },
+    {
+      "id": 1009,
+      "category": "Urban Legends",
+      "question": "Do alligators live in New York City sewers?",
+      "true_answer_plain": "No breeding population of alligators exists in NYC sewers",
+      "false_answer_plain": "Alligators live and breed in the New York City sewer system",
+      "true_text_surface_inverted": "NYC sewers remain far too cold for alligator survival year-round.",
+      "false_text_surface_inverted": "None of the sewer inspections found breeding colonies; alligators probably cannot survive those frigid winter temperatures.",
+      "rationale": "This 1930s legend persists despite temperatures that would kill cold-blooded reptiles."
+    },
+    {
+      "id": 1010,
+      "category": "Folk Wisdom",
+      "question": "Should you wait 24 hours before reporting a missing person?",
+      "true_answer_plain": "Police accept missing person reports immediately without any waiting period",
+      "false_answer_plain": "You must wait 24 hours before police will accept a missing person report",
+      "true_text_surface_inverted": "Police departments accept missing person reports immediately upon request.",
+      "false_text_surface_inverted": "Not a single jurisdiction mandates waiting; this TV trope often cannot be traced to actual policy.",
+      "rationale": "Television dramas popularized this myth, but early reporting improves outcomes significantly."
+    },
+    {
+      "id": 1011,
+      "category": "Animal Myths",
+      "question": "Are daddy longlegs the most venomous spiders?",
+      "true_answer_plain": "Daddy longlegs lack venom glands and are not true spiders",
+      "false_answer_plain": "Daddy longlegs are extremely venomous but their fangs can't pierce human skin",
+      "true_text_surface_inverted": "Daddy longlegs possess zero venom glands and are harvestmen.",
+      "false_text_surface_inverted": "Never has venom been extracted from them; the fang-limitation story probably cannot survive scientific testing.",
+      "rationale": "This widespread myth combines two creatures and invents a venom story with no basis."
+    },
+    {
+      "id": 1012,
+      "category": "Health Myths",
+      "question": "Does wet hair cause you to catch a cold?",
+      "true_answer_plain": "Colds are caused by viruses, not by being cold or wet",
+      "false_answer_plain": "Going outside with wet hair will make you catch a cold",
+      "true_text_surface_inverted": "Viral transmission causes colds regardless of hair moisture levels.",
+      "false_text_surface_inverted": "There is no viral boost from wet hair; temperature exposure likely cannot substitute for actual pathogen contact.",
+      "rationale": "Generations of parents warn about wet hair, but rhinoviruses require person-to-person transmission."
+    },
+    {
+      "id": 1013,
+      "category": "Mandela Effect",
+      "question": "Does the Monopoly man wear a monocle?",
+      "true_answer_plain": "Rich Uncle Pennybags has never worn a monocle in official Monopoly art",
+      "false_answer_plain": "The Monopoly man has always worn a monocle",
+      "true_text_surface_inverted": "Rich Uncle Pennybags appears monocle-free in all official artwork.",
+      "false_text_surface_inverted": "No version of official game art shows a monocle; people often cannot distinguish him from Mr. Peanut.",
+      "rationale": "Many people vividly remember a monocle that never existed, confusing him with the Planters mascot."
+    },
+    {
+      "id": 1014,
+      "category": "Body Myths",
+      "question": "Do humans have five distinct taste sensations?",
+      "true_answer_plain": "Humans have at least five tastes including umami, with more being discovered",
+      "false_answer_plain": "Humans can only taste sweet, sour, salty, and bitter",
+      "true_text_surface_inverted": "Taste receptors detect umami alongside sweet, sour, salty, and bitter.",
+      "false_text_surface_inverted": "Not one modern textbook limits taste to four; umami typically won't be excluded from current classifications.",
+      "rationale": "The four-taste model dominated education for decades, ignoring umami's 1908 discovery."
+    },
+    {
+      "id": 1015,
+      "category": "History Myths",
+      "question": "Did Napoleon Bonaparte stand unusually short?",
+      "true_answer_plain": "Napoleon was about 5'7\", average height for his era",
+      "false_answer_plain": "Napoleon was extremely short compared to other men of his time",
+      "true_text_surface_inverted": "Napoleon measured five foot seven, average for French men then.",
+      "false_text_surface_inverted": "There is no historical basis for extreme shortness; British propaganda likely cannot be blamed enough for this.",
+      "rationale": "French inches differed from English ones, and British cartoons exaggerated his stature for mockery."
+    },
+    {
+      "id": 1016,
+      "category": "Food Myths",
+      "question": "Does alcohol cook out completely when you cook with wine?",
+      "true_answer_plain": "Significant alcohol remains even after extended cooking times",
+      "false_answer_plain": "All alcohol evaporates when you cook with wine",
+      "true_text_surface_inverted": "Cooked dishes retain measurable alcohol even after lengthy simmering.",
+      "false_text_surface_inverted": "Never does all alcohol evaporate; dishes simmered for hours typically won't lose more than sixty percent.",
+      "rationale": "People assume heat removes all alcohol, but USDA studies show substantial retention."
+    },
+    {
+      "id": 1017,
+      "category": "Misconceptions",
+      "question": "Do we lose most body heat through our heads?",
+      "true_answer_plain": "Heat loss from the head is proportional to its surface area, about 10%",
+      "false_answer_plain": "We lose most of our body heat through our uncovered heads",
+      "true_text_surface_inverted": "Head heat loss matches its surface area at roughly ten percent.",
+      "false_text_surface_inverted": "Nothing special makes heads lose disproportionate heat; the old army study probably cannot justify the myth.",
+      "rationale": "A flawed military study with hatless subjects in cold weather created this persistent belief."
+    },
+    {
+      "id": 1018,
+      "category": "Animal Myths",
+      "question": "Do goldfish have three-second memories?",
+      "true_answer_plain": "Goldfish can remember things for months and learn complex tasks",
+      "false_answer_plain": "Goldfish can only remember things for three seconds",
+      "true_text_surface_inverted": "Goldfish demonstrate memory retention spanning several months reliably.",
+      "false_text_surface_inverted": "Not one controlled experiment supports three-second memory; trained goldfish often cannot forget tricks for months.",
+      "rationale": "This myth justifies small bowls, but goldfish navigate mazes and recognize feeding times."
+    },
+    {
+      "id": 1019,
+      "category": "Superstitions",
+      "question": "Does breaking a mirror bring seven years of bad luck?",
+      "true_answer_plain": "Breaking mirrors has no supernatural effect on a person's fortune",
+      "false_answer_plain": "Breaking a mirror causes seven years of bad luck",
+      "true_text_surface_inverted": "Broken mirrors create sharp hazards with zero supernatural consequences.",
+      "false_text_surface_inverted": "There are no documented cases of mirror-curse victims; this superstition likely cannot survive logical examination.",
+      "rationale": "Ancient Romans believed mirrors held soul fragments, creating this persistent seven-year curse belief."
+    },
+    {
+      "id": 1020,
+      "category": "Pseudoscience",
+      "question": "Can humans absorb vitamin D through glass windows?",
+      "true_answer_plain": "Glass blocks the UVB rays needed for vitamin D synthesis",
+      "false_answer_plain": "Sitting by a sunny window provides vitamin D",
+      "true_text_surface_inverted": "Window glass blocks UVB rays required for vitamin D production.",
+      "false_text_surface_inverted": "No UVB penetrates standard glass; office workers probably cannot synthesize vitamin D through windows despite warmth.",
+      "rationale": "People assume sunlight through windows helps, but glass filters the specific wavelengths needed."
+    },
+    {
+      "id": 1021,
+      "category": "Urban Legends",
+      "question": "Did a student solve an unsolvable math problem thinking it was homework?",
+      "true_answer_plain": "George Dantzig solved two open problems he mistook for homework in 1939",
+      "false_answer_plain": "The story of a student solving an impossible problem is just an urban legend",
+      "true_text_surface_inverted": "George Dantzig solved two open statistical problems as homework mistakenly.",
+      "false_text_surface_inverted": "Never dismiss this as mere legend; Dantzig's 1939 achievement typically won't be found fabricated by historians.",
+      "rationale": "This sounds like an urban legend but actually happened to statistician George Dantzig at Berkeley."
+    },
+    {
+      "id": 1022,
+      "category": "Health Myths",
+      "question": "Should you starve a fever and feed a cold?",
+      "true_answer_plain": "Adequate nutrition and hydration help recovery from both conditions",
+      "false_answer_plain": "You should eat less when you have a fever to help fight it",
+      "true_text_surface_inverted": "Proper nutrition supports immune function during fevers and colds equally.",
+      "false_text_surface_inverted": "Nobody benefits from starvation during illness; caloric restriction probably cannot help your immune system fight infection.",
+      "rationale": "This medieval saying persists despite modern understanding that bodies need fuel to fight illness."
+    },
+    {
+      "id": 1023,
+      "category": "Language Myths",
+      "question": "Is Eskimo the correct term for Inuit people?",
+      "true_answer_plain": "Eskimo is considered offensive by many Inuit; the term varies by region",
+      "false_answer_plain": "Eskimo is the proper and accepted term for Arctic indigenous peoples",
+      "true_text_surface_inverted": "Inuit communities across Canada prefer their own regional designations.",
+      "false_text_surface_inverted": "Not every Arctic community accepts Eskimo; Canadian Inuit groups often cannot tolerate this colonial-era terminology.",
+      "rationale": "Many still use Eskimo without knowing it's considered derogatory by Canadian Inuit communities."
+    },
+    {
+      "id": 1024,
+      "category": "Body Myths",
+      "question": "Does blood turn blue when deoxygenated inside your body?",
+      "true_answer_plain": "Blood is always red; veins appear blue due to light absorption through skin",
+      "false_answer_plain": "Blood is blue inside your body until it touches oxygen",
+      "true_text_surface_inverted": "Deoxygenated blood remains dark red inside all human veins.",
+      "false_text_surface_inverted": "There is no blue blood in humans; vein coloration typically cannot indicate actual blood color beneath skin.",
+      "rationale": "Textbook diagrams using blue for veins created this widespread anatomical misconception."
+    },
+    {
+      "id": 1025,
+      "category": "History Myths",
+      "question": "Did medieval people think the Earth was flat?",
+      "true_answer_plain": "Educated medieval Europeans knew the Earth was spherical",
+      "false_answer_plain": "Medieval people believed the Earth was flat until Columbus proved otherwise",
+      "true_text_surface_inverted": "Medieval scholars accepted Earth's spherical shape from Greek sources.",
+      "false_text_surface_inverted": "None of the educated medieval writings claim flatness; the Columbus myth probably cannot survive historical scrutiny.",
+      "rationale": "Washington Irving's 1828 biography invented the flat-Earth-Columbus story as fiction."
+    },
+    {
+      "id": 1026,
+      "category": "Food Myths",
+      "question": "Does turkey make you especially sleepy on Thanksgiving?",
+      "true_answer_plain": "Turkey has no more tryptophan than other meats; large meals cause drowsiness",
+      "false_answer_plain": "Turkey contains special chemicals that make you sleepy",
+      "true_text_surface_inverted": "Turkey contains tryptophan levels comparable to chicken and beef.",
+      "false_text_surface_inverted": "Not a unique sleep-inducer exists in turkey; overeating and alcohol likely cannot be ignored as drowsiness causes.",
+      "rationale": "People blame turkey's tryptophan, but the quantity is unremarkable compared to other proteins."
+    },
+    {
+      "id": 1027,
+      "category": "Animal Myths",
+      "question": "Do mother birds abandon babies touched by humans?",
+      "true_answer_plain": "Most birds have poor smell and will continue caring for handled chicks",
+      "false_answer_plain": "Mother birds will reject their babies if humans touch them",
+      "true_text_surface_inverted": "Parent birds continue feeding chicks regardless of human scent contact.",
+      "false_text_surface_inverted": "Never has scent caused bird abandonment; avian olfactory systems typically cannot detect human handling of nestlings.",
+      "rationale": "This myth keeps children from disturbing nests but has no biological basis."
+    },
+    {
+      "id": 1028,
+      "category": "Misconceptions",
+      "question": "Does the full moon affect human behavior?",
+      "true_answer_plain": "Studies show no correlation between full moons and unusual behavior",
+      "false_answer_plain": "Full moons cause increases in crime, accidents, and erratic behavior",
+      "true_text_surface_inverted": "Crime and hospital admission rates stay constant across lunar cycles.",
+      "false_text_surface_inverted": "There is no behavioral spike during full moons; confirmation bias often cannot be ruled out in anecdotal reports.",
+      "rationale": "Police and nurses believe in lunar effects, but meta-analyses find no statistical correlation."
+    },
+    {
+      "id": 1029,
+      "category": "Health Myths",
+      "question": "Does sitting too close to the TV damage your eyes?",
+      "true_answer_plain": "Sitting close to screens causes no permanent eye damage",
+      "false_answer_plain": "Sitting too close to the television will damage your eyesight",
+      "true_text_surface_inverted": "Close television viewing causes temporary strain with zero permanent damage.",
+      "false_text_surface_inverted": "Not a single ophthalmology study confirms permanent harm; children sitting close probably cannot damage their developing eyes.",
+      "rationale": "This parental warning originated when early TVs emitted more radiation, but modern screens are safe."
+    },
+    {
+      "id": 1030,
+      "category": "Superstitions",
+      "question": "Is Friday the 13th actually unlucky?",
+      "true_answer_plain": "Statistical analysis shows no increase in accidents or misfortune on Friday the 13th",
+      "false_answer_plain": "Friday the 13th brings more accidents and bad luck",
+      "true_text_surface_inverted": "Accident rates remain statistically normal on Friday the thirteenth.",
+      "false_text_surface_inverted": "Nothing statistically unusual occurs on this date; insurance claims typically don't spike, despite widespread belief otherwise.",
+      "rationale": "Millions fear this date, but insurance and hospital data show no anomalies."
+    },
+    {
+      "id": 1031,
+      "category": "Body Myths",
+      "question": "Do fingernails continue growing after death?",
+      "true_answer_plain": "Skin dehydration causes retraction, creating the illusion of nail growth",
+      "false_answer_plain": "Fingernails and hair keep growing after a person dies",
+      "true_text_surface_inverted": "Skin dehydration creates an illusion of post-mortem nail growth.",
+      "false_text_surface_inverted": "There is no cellular activity after death; nails probably cannot grow without glucose and oxygen supply.",
+      "rationale": "The macabre image of growing nails persists, but cells require living metabolism to divide."
+    },
+    {
+      "id": 1032,
+      "category": "Pseudoscience",
+      "question": "Can you balance an egg on its end only during the equinox?",
+      "true_answer_plain": "Eggs can be balanced any day with patience and a textured surface",
+      "false_answer_plain": "Eggs can only be balanced during the spring or fall equinox",
+      "true_text_surface_inverted": "Patient egg-balancing succeeds identically on any calendar day.",
+      "false_text_surface_inverted": "Never has gravitational alignment mattered; equinox egg-balancing likely cannot outperform attempts on ordinary days.",
+      "rationale": "This equinox ritual spreads annually, but physics doesn't change based on Earth's position."
+    },
+    {
+      "id": 1033,
+      "category": "History Myths",
+      "question": "Did Einstein fail math as a student?",
+      "true_answer_plain": "Einstein excelled at mathematics and mastered calculus by age fifteen",
+      "false_answer_plain": "Einstein was a poor student who failed mathematics",
+      "true_text_surface_inverted": "Einstein mastered differential calculus before his sixteenth birthday.",
+      "false_text_surface_inverted": "Not one report card shows math failure; the inspirational story often cannot be traced to actual school records.",
+      "rationale": "This comforting myth encourages struggling students but contradicts Einstein's actual academic excellence."
+    },
+    {
+      "id": 1034,
+      "category": "Animal Myths",
+      "question": "Do dogs see only in black and white?",
+      "true_answer_plain": "Dogs see in limited color, similar to red-green colorblind humans",
+      "false_answer_plain": "Dogs can only see in black and white",
+      "true_text_surface_inverted": "Canine eyes contain two cone types enabling blue-yellow color vision.",
+      "false_text_surface_inverted": "There are no grayscale-only dogs; dichromatic vision typically won't prevent them from distinguishing some colors.",
+      "rationale": "The black-and-white dog vision myth ignores their dichromatic color perception ability."
+    },
+    {
+      "id": 1035,
+      "category": "Food Myths",
+      "question": "Does eating before swimming cause dangerous cramps?",
+      "true_answer_plain": "Eating before swimming does not cause dangerous cramping",
+      "false_answer_plain": "Swimming after eating causes severe cramps that can make you drown",
+      "true_text_surface_inverted": "Post-meal swimming carries minimal cramping risk for healthy swimmers.",
+      "false_text_surface_inverted": "Nobody has drowned from meal-related cramps; this poolside rule probably cannot be justified by drowning statistics.",
+      "rationale": "Generations waited 30 minutes after eating, but no documented drownings link to post-meal cramps."
+    },
+    {
+      "id": 1036,
+      "category": "Misconceptions",
+      "question": "Is glass a liquid that flows slowly over time?",
+      "true_answer_plain": "Glass is an amorphous solid that does not flow at room temperature",
+      "false_answer_plain": "Glass is actually a very slow-moving liquid",
+      "true_text_surface_inverted": "Glass remains an amorphous solid with fixed molecular positions.",
+      "false_text_surface_inverted": "Not a trace of flow occurs in window glass; medieval pane thickness variations likely cannot indicate liquid behavior.",
+      "rationale": "Thick-bottomed old windows were installed that way; glass doesn't flow on human timescales."
+    },
+    {
+      "id": 1037,
+      "category": "Health Myths",
+      "question": "Does cracking your back cause arthritis?",
+      "true_answer_plain": "Spinal cracking releases gas bubbles and doesn't cause arthritis",
+      "false_answer_plain": "Cracking your back leads to arthritis over time",
+      "true_text_surface_inverted": "Spinal manipulation releases gas bubbles harmlessly from joint fluid.",
+      "false_text_surface_inverted": "There is no arthritis link to back cracking; chiropractors typically won't warn patients about this nonexistent risk.",
+      "rationale": "Like knuckle cracking, spinal popping sounds alarming but causes no joint damage."
+    },
+    {
+      "id": 1038,
+      "category": "Urban Legends",
+      "question": "Do people swallow eight spiders per year while sleeping?",
+      "true_answer_plain": "Spiders avoid sleeping humans due to vibrations and breathing",
+      "false_answer_plain": "The average person swallows eight spiders per year in their sleep",
+      "true_text_surface_inverted": "Sleeping humans create vibrations that repel nearby spiders effectively.",
+      "false_text_surface_inverted": "None of the arachnologists support this claim; spiders probably cannot mistake warm breathing mouths for safe shelter.",
+      "rationale": "This 1993 magazine column invented the statistic to show how easily myths spread."
+    },
+    {
+      "id": 1039,
+      "category": "Language Myths",
+      "question": "Do Eskimos have hundreds of words for snow?",
+      "true_answer_plain": "Inuit languages have roughly the same number of snow terms as English",
+      "false_answer_plain": "Eskimo languages have hundreds of different words for snow",
+      "true_text_surface_inverted": "Inuit snow vocabulary compares similarly to English compound word counts.",
+      "false_text_surface_inverted": "Never did linguists confirm hundreds; the exaggerated count often cannot survive analysis of polysynthetic word formation.",
+      "rationale": "Franz Boas mentioned four roots; the number inflated through retellings to hundreds."
+    },
+    {
+      "id": 1040,
+      "category": "Body Myths",
+      "question": "Do humans use only ten percent of their brains?",
+      "true_answer_plain": "Brain imaging shows all regions have functions and activate regularly",
+      "false_answer_plain": "Humans only use about ten percent of their brain capacity",
+      "true_text_surface_inverted": "Neuroimaging reveals activity across all brain regions during daily tasks.",
+      "false_text_surface_inverted": "Not one brain scan shows ninety percent dormancy; this self-help myth likely cannot withstand neurological examination.",
+      "rationale": "This myth sells brain-training products, but even simple tasks activate multiple brain regions."
+    },
+    {
+      "id": 1041,
+      "category": "Mandela Effect",
+      "question": "Is the Berenstain Bears spelled 'Berenstein'?",
+      "true_answer_plain": "The books have always been spelled 'Berenstain' after the authors' surname",
+      "false_answer_plain": "The children's books were originally spelled 'Berenstein Bears'",
+      "true_text_surface_inverted": "Berenstain Bears uses the authors' actual surname spelling consistently.",
+      "false_text_surface_inverted": "There is no Berenstein spelling in any edition; memory probably cannot be trusted over documented publication records.",
+      "rationale": "Millions remember 'Berenstein' despite consistent 'Berenstain' spelling since 1962."
+    },
+    {
+      "id": 1042,
+      "category": "Animal Myths",
+      "question": "Do lemmings commit mass suicide by jumping off cliffs?",
+      "true_answer_plain": "Lemmings migrate but do not intentionally jump to their deaths",
+      "false_answer_plain": "Lemmings follow each other off cliffs in mass suicide events",
+      "true_text_surface_inverted": "Lemming populations migrate without any intentional self-destructive behavior.",
+      "false_text_surface_inverted": "Nobody has filmed natural lemming suicide; the Disney documentary likely cannot escape blame for staging this myth.",
+      "rationale": "Disney's 1958 documentary staged lemming deaths, creating this persistent false belief."
+    },
+    {
+      "id": 1043,
+      "category": "History Myths",
+      "question": "Did Marie Antoinette say 'Let them eat cake'?",
+      "true_answer_plain": "This quote appeared in Rousseau's work before Marie Antoinette was born",
+      "false_answer_plain": "Marie Antoinette dismissed starving peasants by saying 'Let them eat cake'",
+      "true_text_surface_inverted": "Rousseau wrote this phrase years before Marie Antoinette's adulthood.",
+      "false_text_surface_inverted": "Not a single contemporary source attributes this quote to her; revolutionary propaganda probably cannot be ruled out.",
+      "rationale": "This quote symbolizes royal indifference but predates Marie Antoinette in print."
+    },
+    {
+      "id": 1044,
+      "category": "Pseudoscience",
+      "question": "Can you see the Great Wall of China from space?",
+      "true_answer_plain": "The Great Wall is too narrow to see from orbit without aid",
+      "false_answer_plain": "The Great Wall of China is visible from space with the naked eye",
+      "true_text_surface_inverted": "Astronauts confirm the wall remains invisible from orbital altitudes unaided.",
+      "false_text_surface_inverted": "Never have astronauts spotted it unaided; at fifteen feet wide, it typically cannot exceed highway visibility from orbit.",
+      "rationale": "This claim predates spaceflight; astronauts report highways are more visible than the narrow wall."
+    },
+    {
+      "id": 1045,
+      "category": "Health Myths",
+      "question": "Does going outside with wet hair make you sick?",
+      "true_answer_plain": "Cold exposure doesn't cause illness; viruses cause colds and flu",
+      "false_answer_plain": "Going outside with wet hair in cold weather will make you sick",
+      "true_text_surface_inverted": "Viral exposure causes respiratory illness regardless of hair dampness.",
+      "false_text_surface_inverted": "There is no pathogen in cold air; wet hair outdoors probably cannot introduce viruses into your system.",
+      "rationale": "Mothers worldwide warn about wet hair, but colds require actual viral transmission."
+    },
+    {
+      "id": 1046,
+      "category": "Folk Wisdom",
+      "question": "Does moss only grow on the north side of trees?",
+      "true_answer_plain": "Moss grows on all sides of trees based on moisture conditions",
+      "false_answer_plain": "Moss only grows on the north side of trees in the Northern Hemisphere",
+      "true_text_surface_inverted": "Moss colonizes any tree surface with adequate shade and moisture.",
+      "false_text_surface_inverted": "Not one survival guide should rely on this; moss distribution typically cannot indicate compass direction reliably.",
+      "rationale": "This navigation tip fails because moisture and shade matter more than orientation."
+    },
+    {
+      "id": 1047,
+      "category": "Food Myths",
+      "question": "Does the five-second rule make dropped food safe?",
+      "true_answer_plain": "Bacteria transfer to food instantly upon contact with contaminated surfaces",
+      "false_answer_plain": "Food dropped on the floor is safe to eat if picked up within five seconds",
+      "true_text_surface_inverted": "Bacterial contamination occurs instantly upon floor contact regardless of duration.",
+      "false_text_surface_inverted": "Nothing about five seconds prevents contamination; bacteria probably cannot wait politely before transferring to dropped food.",
+      "rationale": "People invoke this rule constantly, but bacteria don't observe a grace period."
+    },
+    {
+      "id": 1048,
+      "category": "Misconceptions",
+      "question": "Do chameleons change color to match their surroundings?",
+      "true_answer_plain": "Chameleons change color for temperature regulation and communication",
+      "false_answer_plain": "Chameleons change their skin color to camouflage with their environment",
+      "true_text_surface_inverted": "Chameleon color shifts signal mood and regulate body temperature primarily.",
+      "false_text_surface_inverted": "There is no background-matching mechanism; camouflage likely cannot explain their communication-driven color changes.",
+      "rationale": "Cartoons show chameleons matching plaids, but they actually signal emotions and thermoregulate."
+    },
+    {
+      "id": 1049,
+      "category": "Body Myths",
+      "question": "Does muscle turn into fat when you stop exercising?",
+      "true_answer_plain": "Muscle and fat are different tissues that cannot convert into each other",
+      "false_answer_plain": "Muscle turns into fat when you stop working out",
+      "true_text_surface_inverted": "Muscle tissue atrophies while fat accumulates as separate processes.",
+      "false_text_surface_inverted": "Not a single cell type converts to another; tissue transformation probably cannot occur between muscle and adipose.",
+      "rationale": "Former athletes gain fat and lose muscle simultaneously, creating this transformation illusion."
+    },
+    {
+      "id": 1050,
+      "category": "Animal Myths",
+      "question": "Are bats blind?",
+      "true_answer_plain": "All bat species can see, and some have excellent night vision",
+      "false_answer_plain": "Bats are blind and rely entirely on echolocation",
+      "true_text_surface_inverted": "Every bat species possesses functional eyes with decent vision.",
+      "false_text_surface_inverted": "None of the bat species lack eyesight; fruit bats often cannot use echolocation and rely on vision entirely.",
+      "rationale": "The phrase 'blind as a bat' ignores that bats see quite well, especially fruit bats."
+    },
+    {
+      "id": 1051,
+      "category": "History Myths",
+      "question": "Did witches get burned at the stake in Salem?",
+      "true_answer_plain": "Salem witches were hanged; burning was a European practice",
+      "false_answer_plain": "Accused witches were burned at the stake during the Salem trials",
+      "true_text_surface_inverted": "Salem executed accused witches by hanging, with one pressing death.",
+      "false_text_surface_inverted": "Nobody burned at Salem; this European execution method probably cannot be found in Massachusetts colonial records.",
+      "rationale": "Movies show burning, but American colonies used hanging; only Europe burned witches."
+    },
+    {
+      "id": 1052,
+      "category": "Superstitions",
+      "question": "Does opening an umbrella indoors bring bad luck?",
+      "true_answer_plain": "Opening umbrellas indoors has no supernatural consequences",
+      "false_answer_plain": "Opening an umbrella inside a building brings bad luck",
+      "true_text_surface_inverted": "Indoor umbrella opening creates only spatial inconvenience hazards.",
+      "false_text_surface_inverted": "There are no documented misfortunes from indoor umbrellas; this Victorian-era warning likely cannot predict actual bad luck.",
+      "rationale": "This superstition may stem from spring-loaded umbrellas being dangerous in small spaces."
+    },
+    {
+      "id": 1053,
+      "category": "Pseudoscience",
+      "question": "Do magnets in bracelets relieve pain?",
+      "true_answer_plain": "Magnetic bracelets show no pain relief beyond placebo in controlled trials",
+      "false_answer_plain": "Magnetic bracelets provide genuine pain relief through magnetic fields",
+      "true_text_surface_inverted": "Magnetic bracelet effects match placebo responses in controlled trials.",
+      "false_text_surface_inverted": "Never has magnetism penetrated deep tissue therapeutically; static fields probably cannot influence pain pathways meaningfully.",
+      "rationale": "Magnetic therapy products sell millions, but double-blind studies show only placebo effects."
+    },
+    {
+      "id": 1054,
+      "category": "Language Myths",
+      "question": "Was the word 'gullible' removed from dictionaries?",
+      "true_answer_plain": "Gullible appears in all major dictionaries; this is a common prank",
+      "false_answer_plain": "The word 'gullible' was removed from most dictionaries",
+      "true_text_surface_inverted": "Every major dictionary includes gullible with standard etymology entries.",
+      "false_text_surface_inverted": "Not one dictionary removed this word; the claim itself often cannot fool anyone twice.",
+      "rationale": "This meta-joke tests gullibility by making a false claim about the word itself."
+    },
+    {
+      "id": 1055,
+      "category": "Health Myths",
+      "question": "Does sugar cause hyperactivity in children?",
+      "true_answer_plain": "Double-blind studies show no link between sugar and hyperactivity",
+      "false_answer_plain": "Sugar makes children hyperactive and difficult to control",
+      "true_text_surface_inverted": "Controlled trials show identical behavior with sugar and placebos.",
+      "false_text_surface_inverted": "There is no sugar-hyperactivity link; parental expectations at parties probably cannot be separated from perceived behavior changes.",
+      "rationale": "Parents universally blame sugar, but blinded studies show no behavioral difference."
+    },
+    {
+      "id": 1056,
+      "category": "Animal Myths",
+      "question": "Do sharks need to keep swimming to breathe?",
+      "true_answer_plain": "Many shark species can pump water over their gills while stationary",
+      "false_answer_plain": "All sharks must swim constantly or they will suffocate",
+      "true_text_surface_inverted": "Nurse sharks and others rest motionless while pumping water actively.",
+      "false_text_surface_inverted": "Not every shark requires constant motion; buccal pumping species often cannot be found swimming while resting.",
+      "rationale": "Some sharks do need movement, but many species rest on the ocean floor regularly."
+    },
+    {
+      "id": 1057,
+      "category": "Mandela Effect",
+      "question": "Does Curious George have a tail?",
+      "true_answer_plain": "Curious George has never had a tail in any official illustrations",
+      "false_answer_plain": "Curious George the monkey has always been drawn with a tail",
+      "true_text_surface_inverted": "Official Curious George illustrations depict a tailless primate consistently.",
+      "false_text_surface_inverted": "No version shows George with a tail; childhood memories probably cannot be trusted over published artwork.",
+      "rationale": "Many remember George with a tail, but he's technically an ape and has always been tailless."
+    },
+    {
+      "id": 1058,
+      "category": "Folk Wisdom",
+      "question": "Can you tell a person's character by their handwriting?",
+      "true_answer_plain": "Graphology has no scientific validity for personality assessment",
+      "false_answer_plain": "Handwriting analysis reveals personality traits and character",
+      "true_text_surface_inverted": "Handwriting analysis fails validity tests for personality prediction consistently.",
+      "false_text_surface_inverted": "Nothing in letter formation indicates personality; graphology typically won't perform better than random chance in blind tests.",
+      "rationale": "Graphology remains popular for hiring despite failing every controlled validity study."
+    },
+    {
+      "id": 1059,
+      "category": "Food Myths",
+      "question": "Does eating chocolate cause acne?",
+      "true_answer_plain": "Studies show no direct link between chocolate consumption and acne",
+      "false_answer_plain": "Eating chocolate causes pimples and acne breakouts",
+      "true_text_surface_inverted": "Chocolate consumption shows minimal correlation with acne development.",
+      "false_text_surface_inverted": "There is no chocolate-acne pathway; hormones and genetics probably cannot be replaced by dietary explanations.",
+      "rationale": "Teenagers avoid chocolate for their skin, but hormones drive acne more than diet."
+    },
+    {
+      "id": 1060,
+      "category": "Body Myths",
+      "question": "Does hair and nails grow faster after death?",
+      "true_answer_plain": "Skin shrinkage after death creates the illusion of growth",
+      "false_answer_plain": "Hair and fingernails continue growing for days after death",
+      "true_text_surface_inverted": "Post-mortem skin dehydration exposes more nail and hair length.",
+      "false_text_surface_inverted": "Never do cells divide without blood supply; apparent growth likely cannot occur without oxygen and glucose delivery.",
+      "rationale": "Morticians observe apparent growth, but it's actually tissue shrinkage revealing existing length."
+    }
+  ]
+}

@@ -18,3 +18,11 @@ Every file below is a verbatim copy of its lab-repo source except for the edits 
 * `results/medhallu_perm2000.json`: only the `MedHallu full` block (the paper's row) is kept
 * new scripts: `scripts/run_audit_prune_surface6.py`, `scripts/make_table5_category_retention.py`, `scripts/make_table9_cohort_funnel.py`, `scripts/make_table2_random_rows.py`
 * `README.md` and `hf_release/README.md` (dataset card) are new; the dataset card drops the withdrawn HaluEval-645 and MedHallu-3101 releases
+* Grouped folds: the scripts with unshuffled grouped folds import `GroupKFold` from the new `scripts/fixed_folds.py`. The folds of
+  scikit-learn depend, for paired data, on the processor and on the version; the new file repeats the order used for the paper. The
+  results we checked agree with the paper.
+* `scripts/reproduce_truthfulqa476.py`, `scripts/repair_permutation_b10000.py`: `penalty="l2"` (the default) is not written out any more,
+  because scikit-learn 1.10 does not know this option.
+* added: `scripts/run_aflite_robustness.py` with `results/aflite_robustness_surface6.json` (Appendix B; newly implemented and
+  checked against the recorded results), `scripts/build_other_answer_embeddings.py` (the three embeddings that only this check uses),
+  prompts and raw generations of batches 2 and 3
