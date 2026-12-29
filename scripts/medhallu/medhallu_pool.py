@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Rebuild the 10,000-pair MedHallu pool from the pinned Hugging Face revision.
 
-Pair ordering is the one used by every MedHallu script in this directory and by the released
-manifest: one row per upstream record, id ``mh_<config>_<row>``, rows sorted by that id as a string,
-``pair_id`` = position after sorting.  ``rebuild_pool()`` therefore reproduces
-``chpc_panel/medhallu_pairs_with_questions.csv`` column for column (verified 2026-09-05).
+Pair ordering is the one used by every MedHallu script in this directory: one row per upstream record,
+id ``mh_<config>_<row>``, rows sorted by that id as a string, ``pair_id`` = position after sorting.
+The script compares the pool with the recorded checksum of the pool used for the paper and writes it to
+``chpc_panel/medhallu_pairs_with_questions.csv``, where ``medhallu_perm2000.py`` reads it.
 """
 from __future__ import annotations
+import hashlib
 import os
 import pandas as pd
 
@@ -15,6 +16,8 @@ REVISION = "515060458a945c633debc6fd5baac7764416b724"   # pinned upstream revisi
 CONFIGS = ("pqa_labeled", "pqa_artificial")
 _HERE = os.path.dirname(os.path.abspath(__file__))
 POOL_CSV = os.path.join(_HERE, "chpc_panel", "medhallu_pairs_with_questions.csv")
+COLUMNS = ["pair_id", "medhallu_id", "cfg", "tier", "cat", "question", "text_true", "text_false"]
+POOL_SHA256 = "d06888a4e3c64d119b1de8c95dd28f92c148d11468e0d20b82de53f953f2f618"   # of these columns in the pool used for the paper
 
 
 def rebuild_pool(revision: str = REVISION) -> pd.DataFrame:
@@ -35,17 +38,17 @@ def rebuild_pool(revision: str = REVISION) -> pd.DataFrame:
     return up
 
 
-def check_against_repo(up: pd.DataFrame) -> None:
-    """Assert the rebuilt pool equals the committed pool CSV (ids, texts, metadata)."""
-    pq = pd.read_csv(POOL_CSV).sort_values("pair_id").reset_index(drop=True)
-    assert (pq["pair_id"].values == up["pair_id"].values).all()
-    assert (pq["medhallu_id"].values == up["group"].values).all(), "pair_id -> upstream id mapping differs"
-    for c in ("text_true", "text_false", "cfg", "tier", "cat", "question"):
-        n = int((pq[c].astype(str).values != up[c].astype(str).values).sum())
-        assert n == 0, f"{n} mismatches in {c}"
+def save_pool(up: pd.DataFrame) -> None:
+    """Stop unless the rebuilt pool equals the pool used for the paper (ids, texts, metadata); then write it to POOL_CSV."""
+    pool = up.rename(columns={"group": "medhallu_id"})[COLUMNS]
+    found = hashlib.sha256("\x1f".join(pool.astype(str).to_numpy().ravel()).encode("utf-8")).hexdigest()
+    if found != POOL_SHA256:
+        raise SystemExit(f"the rebuilt pool differs from the pool used for the paper (checksum {found})")
+    os.makedirs(os.path.dirname(POOL_CSV), exist_ok=True)
+    pool.to_csv(POOL_CSV, index=False)
 
 
 if __name__ == "__main__":
     up = rebuild_pool()
-    check_against_repo(up)
-    print("pool rebuilt from", HF_REPO, "@", REVISION[:7], "and identical to", os.path.relpath(POOL_CSV))
+    save_pool(up)
+    print("pool rebuilt from", HF_REPO, "@", REVISION[:7], "- equal to the pool used for the paper, written to", os.path.relpath(POOL_CSV))

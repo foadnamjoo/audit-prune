@@ -94,11 +94,11 @@ TruthfulQA-476 and one gave 0.534, instead of 0.528. The threshold 0.53 applies 
 | Table 3 (adversarial / natural accuracy, v1.1) | `scripts/table3_v11.py` | `results/v1_1_rescore/table3_v1_1.json` |
 | Table 7 (retained vs removed difficulty, Appendix C; also the 14-model panel numbers in its text) | `scripts/d37_difficulty_powered.py` | `results/d37_difficulty_powered.json` |
 | Table 8 (IRT anchors) | `scripts/run_tinybenchmarks_surface6.py` (seconds; downloads the 100 tinyTruthfulQA anchors) reproduces the full, anchor, random and TruthfulQA-476 rows; the anchors-in-TruthfulQA-476 row and the CIs: see Known gaps | `results/t10_irt_anchors_surface6.json` |
-| Table 4 (category retention) | `scripts/make_table5_category_retention.py` (file names of the two `make_table*` scripts keep an older numbering) | printed |
+| Table 4 (category retention) | `scripts/make_table5_category_retention.py` (file names of `make_table5_*` and `make_table9_*` keep an older numbering) | printed |
 | Table 5 (scoring variants) | `scripts/run_audit_prune_surface6.py --strategies confidence imbalance` (partial) | `results/t7_appendix_a_surface6.json`, `results/t7_table_appendix_a_surface6.tex` |
 | Table 9 diagnostic rows, Table 10 (per-token) | frozen (see Known gaps) | `results/t3_table7_surface6.*`, `results/t3_per_token_neg_cnt_surface6.*` |
 | Table 11 (cohort funnel) | `scripts/make_table9_cohort_funnel.py` | printed |
-| Table 6 (ablation at theta = 0.53) | `scripts/run_audit_prune_surface6.py` (partial; see Known gaps) | `results/t5b_audit_prune_trajectory_theta050_surface6.json` (no-add-back row), `results/t5c_sweep_with_fidelity_surface6.json` (fixed-prefix minimum 0.5826) |
+| Table 6 (ablation at theta = 0.53; not in arXiv v1) | `scripts/make_table6_ablation.py` | printed; audit AUC of every prefix of the fixed-prefix baseline: `results/t5b_fixed_prefix_trajectory_surface6.json` |
 | Zero-shot restyling check (ICLR-revision Appendix L; not in arXiv v1) | `scripts/run_restyle_panel.py` (plain vs surface-inverted, shared A/B seed), `scripts/score_restyle_panel.py` (exact McNemar, Holm; `--drop-drift-flagged` gives the 91-pair restriction) | `data/predictions/restyle/*.csv` (per item, raw continuations), `data/predictions/restyle/summary.json` |
 | Table 16 (theta sweep) | `scripts/run_audit_prune_surface6.py` (partial) | `results/t5c_sweep_with_fidelity_surface6.json`, `results/t5c_table_extended_with_fidelity_surface6.tex`, `results/audit_prune_surface6_repro/PROVENANCE.json` (raw sweep and trajectories: `results/t5b_*.json`, `results/t6_fidelity_surface6.json`) |
 | Sec. 3.1 / Appendix D rank fidelity (rho = 0.915, CI) | `scripts/repair_rank_fidelity.py` | `results/r6_d6_rank_fidelity.json` |
@@ -144,12 +144,12 @@ Stated here so nobody has to discover them.
 * The original one-shot wrappers behind Tables 1, 5 (hybrid rows), 6 (no-add-back and rule-cleaner
   rows), 9 (two diagnostic rows), 8, and 16 (sweep, fidelity columns) were run from a temporary directory in May 2026 and were not
   committed. Their outputs are the `results/` files listed above; the named scripts are exact
-  recomputations (Table 1) or partial reproducers (Tables 5, 6, 16).
+  recomputations (Tables 1 and 6; in Table 6 the fixed-prefix minimum is read from the stored audit AUC of
+  every prefix) or partial reproducers (Tables 5, 16).
 * No training script exists for the twenty pickled heads in `artifacts_*train/`; they are read as
   published artifacts by `scripts/table3_v11.py`. Each is a joblib file holding a dict: a fitted
   scikit-learn `Pipeline` (StandardScaler + LogisticRegression) plus its row count, subset and seed.
-* Table 6's no-add-back accuracy and rho and its rule-cleaner row, and Table 8's
-  anchors-in-TruthfulQA-476 row and bootstrap CIs, come from the uncommitted May wrappers above;
+* Table 8's anchors-in-TruthfulQA-476 row and bootstrap CIs come from the uncommitted May wrappers above;
   their values are in `results/t10_irt_anchors_surface6.json` and the paper.
 * The cohort orchestrators import the polarity-gate and drift-screen stage runners, which are not
   included; their per-row verdicts are (`audits/_eval_dataset_v3_batch*_polarity*.json`,

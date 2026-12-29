@@ -26,3 +26,6 @@ Every file below is a verbatim copy of its lab-repo source except for the edits 
 * added: `scripts/run_aflite_robustness.py` with `results/aflite_robustness_surface6.json` (Appendix B; newly implemented and
   checked against the recorded results), `scripts/build_other_answer_embeddings.py` (the three embeddings that only this check uses),
   prompts and raw generations of batches 2 and 3
+* `scripts/medhallu/medhallu_pool.py`: compares the rebuilt pool with a recorded checksum of the pool used for the paper and writes the
+  file that `medhallu_perm2000.py` reads. Before, it stopped on its first run, because it looked for this file, which is not included.
+* added: `scripts/make_table6_ablation.py` (ablation at theta = 0.53; newly written, gives the recorded values)
